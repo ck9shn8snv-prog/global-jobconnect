@@ -2,116 +2,158 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Payment Confirmation | Global JobConnect</title>
-<style>
-body {
-  margin:0;
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  background:#F3F7FF;
-  font-family:Arial,sans-serif;
-  color:#101C38;
-}
-.card {
-  width:100%;
-  max-width:430px;
-  background:white;
-  border-radius:20px;
-  padding:32px 24px;
-  text-align:center;
-  box-shadow:0 10px 40px #075BFF15;
-}
-.logo {
-  color:#075BFF;
-  font-weight:900;
-  font-size:23px;
-}
-h1 {font-size:25px}
-p {color:#64748B;line-height:1.6}
-button {
-  background:#075BFF;
-  border:0;
-  color:white;
-  padding:14px 22px;
-  border-radius:10px;
-  font-weight:bold;
-  margin-top:15px;
-  cursor:pointer;
-}
-#symbol {font-size:55px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Status | Global JobConnect</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 25px;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #f4f8ff;
+      font-family: Arial, sans-serif;
+      color: #172b46;
+    }
+    .card {
+      width: 100%;
+      max-width: 470px;
+      padding: 35px 25px;
+      border-radius: 20px;
+      background: white;
+      text-align: center;
+      box-shadow: 0 12px 45px rgba(20,70,130,.09);
+    }
+    .logo {
+      color: #087bff;
+      font-size: 23px;
+      font-weight: 900;
+    }
+    .symbol {
+      width: 76px;
+      height: 76px;
+      margin: 25px auto;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #eaf4ff;
+      color: #087bff;
+      font-size: 36px;
+      font-weight: bold;
+    }
+    h1 { font-size: 25px; }
+    p { color: #718096; line-height: 1.6; }
+    .button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 13px 22px;
+      background: #087bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+    .reference {
+      padding: 12px;
+      background: #f4f8ff;
+      border-radius: 8px;
+      word-break: break-all;
+      font-size: 13px;
+    }
+  </style>
 </head>
 <body>
-<div class="card">
-  <div class="logo">GLOBAL JOBCONNECT</div>
-  <div id="symbol">⏳</div>
-  <h1 id="heading">Checking your payment...</h1>
-  <p id="message">Please wait while we securely verify your transaction.</p>
-  <button id="home" onclick="location.href='/'" hidden>
-    Return to Marketplace
-  </button>
-</div>
+  <main class="card">
+    <div class="logo">Global JobConnect</div>
+    <div class="symbol" id="symbol">...</div>
+    <h1 id="heading">Checking your payment</h1>
+    <p id="message">Please wait while we securely verify your payment.</p>
+    <div id="reference" class="reference" hidden></div>
+    <a href="/" class="button" id="home" hidden>Return to marketplace</a>
+  </main>
 
-<script>
-async function verifyPayment() {
-  const params = new URLSearchParams(location.search);
-  const reference = params.get("reference") || params.get("trxref");
-  const token = localStorage.getItem("gjc_token");
+  <script>
+    const heading = document.getElementById("heading");
+    const message = document.getElementById("message");
+    const symbol = document.getElementById("symbol");
+    const home = document.getElementById("home");
+    const referenceBox = document.getElementById("reference");
 
-  if (!reference || !token) {
-    showResult(
-      "⚠️",
-      "Unable to verify payment",
-      "Please log in again and check your order before attempting another payment."
-    );
-    return;
-  }
-
-  try {
-    const response = await fetch("/api/payments/verify", {
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json",
-        "Authorization":"Bearer "+token
-      },
-      body:JSON.stringify({reference})
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "Payment verification failed.");
+    function show(title, description, mark) {
+      heading.textContent = title;
+      message.textContent = description;
+      symbol.textContent = mark;
+      home.hidden = false;
     }
 
-    localStorage.removeItem("gjc_cart");
+    async function checkPayment() {
+      const params = new URLSearchParams(location.search);
+      const reference =
+        params.get("reference") ||
+        params.get("trxref");
 
-    showResult(
-      "✅",
-      "Payment confirmed!",
-      "Your payment has been verified. Thank you for shopping with Global JobConnect."
-    );
-  } catch(error) {
-    showResult(
-      "⚠️",
-      "Payment not confirmed yet",
-      error.message + " Please contact support before paying again."
-    );
-  }
-}
+      const token = localStorage.getItem("gjc_token");
 
-function showResult(symbol, heading, message) {
-  document.getElementById("symbol").textContent=symbol;
-  document.getElementById("heading").textContent=heading;
-  document.getElementById("message").textContent=message;
-  document.getElementById("home").hidden=false;
-}
+      if (!reference || !token) {
+        show(
+          "Payment not confirmed",
+          "We could not find your payment reference or login session. Please sign in and check your account orders.",
+          "!"
+        );
+        return;
+      }
 
-verifyPayment();
-</script>
+      referenceBox.hidden = false;
+      referenceBox.textContent = "Reference: " + reference;
+
+      try {
+        const response = await fetch("/api/payments/verify", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+          },
+          body: JSON.stringify({ reference })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.error || "Payment could not be verified.");
+        }
+
+        if (data.order && data.order.status === "review") {
+          show(
+            "Payment received — review needed",
+            "Your payment was confirmed, but an item needs availability review. Our team must resolve this before your order can proceed.",
+            "!"
+          );
+        } else if (data.order && data.order.payment_status === "paid") {
+          localStorage.removeItem("gjc_cart");
+          show(
+            "Payment successful!",
+            "Your payment has been confirmed. Your order is now being processed.",
+            "✓"
+          );
+        } else {
+          show(
+            "Payment checked",
+            "Please open your account and check your order status for the latest information.",
+            "✓"
+          );
+        }
+      } catch (error) {
+        show(
+          "Verification pending",
+          error.message + " Please check your account orders before paying again.",
+          "!"
+        );
+      }
+    }
+
+    checkPayment();
+  </script>
 </body>
 </html>
