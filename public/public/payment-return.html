@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment Confirmation | Global JobConnect</title>
+<style>
+body {
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:#F3F7FF;
+  font-family:Arial,sans-serif;
+  color:#101C38;
+}
+.card {
+  width:100%;
+  max-width:430px;
+  background:white;
+  border-radius:20px;
+  padding:32px 24px;
+  text-align:center;
+  box-shadow:0 10px 40px #075BFF15;
+}
+.logo {
+  color:#075BFF;
+  font-weight:900;
+  font-size:23px;
+}
+h1 {font-size:25px}
+p {color:#64748B;line-height:1.6}
+button {
+  background:#075BFF;
+  border:0;
+  color:white;
+  padding:14px 22px;
+  border-radius:10px;
+  font-weight:bold;
+  margin-top:15px;
+  cursor:pointer;
+}
+#symbol {font-size:55px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">GLOBAL JOBCONNECT</div>
+  <div id="symbol">⏳</div>
+  <h1 id="heading">Checking your payment...</h1>
+  <p id="message">Please wait while we securely verify your transaction.</p>
+  <button id="home" onclick="location.href='/'" hidden>
+    Return to Marketplace
+  </button>
+</div>
+
+<script>
+async function verifyPayment() {
+  const params = new URLSearchParams(location.search);
+  const reference = params.get("reference") || params.get("trxref");
+  const token = localStorage.getItem("gjc_token");
+
+  if (!reference || !token) {
+    showResult(
+      "⚠️",
+      "Unable to verify payment",
+      "Please log in again and check your order before attempting another payment."
+    );
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/payments/verify", {
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":"Bearer "+token
+      },
+      body:JSON.stringify({reference})
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Payment verification failed.");
+    }
+
+    localStorage.removeItem("gjc_cart");
+
+    showResult(
+      "✅",
+      "Payment confirmed!",
+      "Your payment has been verified. Thank you for shopping with Global JobConnect."
+    );
+  } catch(error) {
+    showResult(
+      "⚠️",
+      "Payment not confirmed yet",
+      error.message + " Please contact support before paying again."
+    );
+  }
+}
+
+function showResult(symbol, heading, message) {
+  document.getElementById("symbol").textContent=symbol;
+  document.getElementById("heading").textContent=heading;
+  document.getElementById("message").textContent=message;
+  document.getElementById("home").hidden=false;
+}
+
+verifyPayment();
+</script>
+</body>
+</html>
