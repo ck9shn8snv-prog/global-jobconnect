@@ -1,0 +1,774 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global JobConnect | Buy. Sell. Connect.</title>
+<meta name="description" content="Shop products and connect with sellers worldwide on Global JobConnect.">
+<style>
+:root {
+  --blue:#075BFF;
+  --blue2:#0044D9;
+  --light:#EEF4FF;
+  --ink:#101C38;
+  --muted:#64748B;
+  --border:#DCE6F5;
+  --white:#FFFFFF;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#fff;
+  color:var(--ink);
+}
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
+.top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:16px 5%;
+  flex-wrap:wrap;
+}
+.logo {
+  font-size:25px;
+  font-weight:900;
+  color:var(--blue);
+  line-height:1;
+}
+.logo span {color:var(--ink)}
+.tagline {font-size:12px;color:var(--muted);margin-top:5px}
+.search {
+  display:flex;
+  flex:1;
+  max-width:430px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:10px 16px;
+  gap:8px;
+}
+.search input {border:0;outline:0;width:100%}
+nav {
+  background:var(--blue);
+  color:white;
+  display:flex;
+  gap:22px;
+  padding:15px 5%;
+  align-items:center;
+  overflow-x:auto;
+  white-space:nowrap;
+}
+nav a {color:white;text-decoration:none;font-weight:bold;font-size:14px}
+.hero {
+  padding:55px 6%;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:25px;
+  background:linear-gradient(110deg,#fff,#EDF4FF);
+}
+.hero h1 {font-size:clamp(36px,6vw,65px);line-height:1;margin:0 0 15px}
+.hero h1 span {color:var(--blue)}
+.hero p {font-size:18px;color:#43516B;line-height:1.6}
+.hero-art {
+  background:linear-gradient(135deg,#075BFF,#8BB7FF);
+  border-radius:28px;
+  padding:35px 20px;
+  color:white;
+  text-align:center;
+  min-height:245px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.globe {font-size:85px}
+.btn {
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:12px 20px;
+  border-radius:12px;
+  font-weight:bold;
+}
+.btn:hover {background:var(--blue2)}
+.btn.outline {
+  background:white;
+  color:var(--blue);
+  border:1px solid var(--blue);
+}
+.btn.small {padding:8px 12px;font-size:13px}
+.actions {display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.section {padding:30px 5%}
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.section h2 {font-size:25px;margin:0 0 20px}
+.categories {
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:12px;
+}
+.category {
+  background:var(--light);
+  padding:20px 8px;
+  border-radius:15px;
+  text-align:center;
+  font-weight:bold;
+  color:var(--blue);
+  cursor:pointer;
+}
+.category span {display:block;font-size:28px;margin-bottom:8px}
+.products {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:17px;
+}
+.product {
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 4px 14px #075BFF0D;
+}
+.product img {
+  width:100%;
+  height:185px;
+  object-fit:cover;
+  background:var(--light);
+}
+.product-info {padding:14px}
+.product h3 {font-size:16px;margin:0 0 8px}
+.price {font-weight:900;color:var(--blue);font-size:18px}
+.muted {color:var(--muted);font-size:13px}
+.product .btn {width:100%;margin-top:12px}
+.benefits {
+  background:var(--light);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  padding:24px 5%;
+  gap:15px;
+  text-align:center;
+  font-weight:bold;
+}
+.benefits span {display:block;color:var(--blue);font-size:25px;margin-bottom:7px}
+footer {
+  background:#071A43;
+  color:white;
+  padding:35px 5%;
+  text-align:center;
+}
+.panel {
+  margin:25px auto;
+  padding:24px;
+  max-width:950px;
+  border:1px solid var(--border);
+  border-radius:18px;
+}
+.field {margin:12px 0}
+.field label {display:block;font-weight:bold;margin-bottom:6px}
+.field input,.field select,.field textarea {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:white;
+}
+.field textarea {min-height:85px}
+.hidden {display:none!important}
+.notice {padding:12px;border-radius:10px;background:var(--light);margin:12px 0}
+.danger {color:#B42318}
+.success {color:#067647}
+table {width:100%;border-collapse:collapse}
+td,th {padding:10px;border-bottom:1px solid var(--border);text-align:left}
+@media(max-width:800px) {
+  .hero {grid-template-columns:1fr;padding:35px 5%}
+  .categories {grid-template-columns:repeat(3,1fr)}
+  .products {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .benefits {grid-template-columns:repeat(2,1fr)}
+  .search {order:3;max-width:none;flex-basis:100%}
+}
+@media(max-width:420px) {
+  .products {gap:9px}
+  .product img {height:135px}
+  .product-info {padding:10px}
+  .product h3 {font-size:14px}
+  .price {font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div>
+    <div class="logo">GLOBAL <span>JOBCONNECT</span></div>
+    <div class="tagline">Buy. Sell. Connect.</div>
+  </div>
+
+  <div class="search">
+    <span>🔎</span>
+    <input id="searchInput" placeholder="Search for products..." oninput="renderProducts()">
+  </div>
+
+  <div class="actions" style="margin:0">
+    <button class="btn outline small" onclick="showAuth('login')">Login</button>
+    <button class="btn small" onclick="showAuth('register')">Sign Up</button>
+    <button class="btn outline small" onclick="showCart()">🛒 Cart <b id="cartCount">0</b></button>
+  </div>
+</header>
+
+<nav>
+  <a href="#categories">☰ Categories</a>
+  <a href="#">Home</a>
+  <a href="#products">Shop</a>
+  <a href="#seller">Become a Seller</a>
+  <a href="#support">Support</a>
+  <a href="#products">🌐 Worldwide</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1><span>GLOBAL</span><br>JOBCONNECT</h1>
+    <h2 style="color:var(--blue)">Buy. Sell. Connect.</h2>
+    <p>Your global marketplace starts here. Shop from sellers and discover products in one place.</p>
+    <div class="actions">
+      <button class="btn" onclick="document.getElementById('products').scrollIntoView()">🛒 Start Shopping</button>
+      <button class="btn outline" onclick="showAuth('register','seller')">Become a Seller</button>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="globe">🌍</div>
+    <h2>Your Marketplace. Your World.</h2>
+    <p style="color:white">Discover products. Build your business.</p>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <h2>Explore Categories</h2>
+  <div class="categories">
+    <div class="category" onclick="chooseCategory('Phones & Gadgets')"><span>📱</span>Phones</div>
+    <div class="category" onclick="chooseCategory('Electronics')"><span>💻</span>Electronics</div>
+    <div class="category" onclick="chooseCategory('Fashion & Clothing')"><span>👕</span>Fashion</div>
+    <div class="category" onclick="chooseCategory('Home & Living')"><span>🏠</span>Home</div>
+    <div class="category" onclick="chooseCategory('Toys & Games')"><span>🧸</span>Toys</div>
+    <div class="category" onclick="chooseCategory('Automotive')"><span>🚗</span>Automotive</div>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="section-head">
+    <h2>Featured Products</h2>
+    <button class="btn outline small" onclick="loadProducts()">Refresh Products</button>
+  </div>
+  <div id="productMessage" class="notice">Loading products...</div>
+  <div class="products" id="productGrid"></div>
+</section>
+
+<section class="benefits">
+  <div><span>🔒</span>Secure Payments<br><small>Powered by Paystack</small></div>
+  <div><span>🌍</span>Worldwide Marketplace<br><small>Discover sellers</small></div>
+  <div><span>🎧</span>Customer Support<br><small>We're here to help</small></div>
+  <div><span>⭐</span>Trusted Shopping<br><small>Shop with confidence</small></div>
+</section>
+
+<section class="panel hidden" id="authPanel">
+  <div class="section-head">
+    <h2 id="authTitle">Login</h2>
+    <button class="btn outline small" onclick="hidePanels()">Close</button>
+  </div>
+  <div id="authMessage"></div>
+  <form id="authForm" onsubmit="submitAuth(event)">
+    <div class="field hidden" id="nameField">
+      <label>Full name</label>
+      <input id="authName" autocomplete="name">
+    </div>
+    <div class="field">
+      <label>Email address</label>
+      <input id="authEmail" type="email" required autocomplete="email">
+    </div>
+    <div class="field hidden" id="phoneField">
+      <label>Phone number</label>
+      <input id="authPhone" autocomplete="tel">
+    </div>
+    <div class="field">
+      <label>Password (minimum 8 characters)</label>
+      <input id="authPassword" type="password" required minlength="8" autocomplete="current-password">
+    </div>
+    <div class="field hidden" id="roleField">
+      <label>Account type</label>
+      <select id="authRole">
+        <option value="buyer">Buyer account</option>
+        <option value="seller">Seller account</option>
+      </select>
+    </div>
+    <button class="btn" id="authSubmit">Login</button>
+    <p class="muted" id="authSwitch"></p>
+  </form>
+</section>
+
+<section class="panel hidden" id="cartPanel">
+  <div class="section-head">
+    <h2>Your Shopping Cart</h2>
+    <button class="btn outline small" onclick="hidePanels()">Close</button>
+  </div>
+  <div id="cartItems"></div>
+  <h3 id="cartTotal"></h3>
+  <button class="btn" onclick="checkout()">Proceed to Paystack Checkout</button>
+</section>
+
+<section class="panel hidden" id="accountPanel">
+  <div class="section-head">
+    <h2>My Account</h2>
+    <button class="btn outline small" onclick="hidePanels()">Close</button>
+  </div>
+  <div id="accountInfo"></div>
+  <div id="sellerTools" class="hidden">
+    <h3>Seller Dashboard</h3>
+    <div class="notice" id="sellerBalance">Loading balance...</div>
+    <h3>Add a Product</h3>
+    <form onsubmit="addProduct(event)">
+      <div class="field"><label>Product name</label><input id="newName" required></div>
+      <div class="field"><label>Description</label><textarea id="newDescription"></textarea></div>
+      <div class="field">
+        <label>Category</label>
+        <input id="newCategory" placeholder="e.g. Electronics">
+      </div>
+      <div class="field"><label>Price (GH₵)</label><input id="newPrice" type="number" min="0.01" step="0.01" required></div>
+      <div class="field"><label>Image URL</label><input id="newImage" type="url" placeholder="https://..."></div>
+      <div class="field"><label>Stock quantity</label><input id="newStock" type="number" min="1" value="1"></div>
+      <button class="btn">Publish Product</button>
+    </form>
+
+    <h3>My Products</h3>
+    <div id="myProducts"></div>
+
+    <h3>Seller Packages</h3>
+    <div class="categories">
+      <div class="category">Starter<br>Free<br>10 products</div>
+      <div class="category">VIP<br>GH₵25<br>30 products</div>
+      <div class="category">Premium<br>GH₵50<br>100 products</div>
+      <div class="category">Enterprise<br>GH₵70<br>Unlimited</div>
+    </div>
+    <div class="field">
+      <label>Choose a paid plan</label>
+      <select id="newPlan">
+        <option value="vip">VIP — GH₵25/month</option>
+        <option value="premium">Premium — GH₵50/month</option>
+        <option value="enterprise">Enterprise — GH₵70/month</option>
+      </select>
+    </div>
+    <button class="btn" onclick="subscribePlan()">Upgrade Package</button>
+
+    <h3>Request a Payout</h3>
+    <div class="field"><label>Amount (GH₵)</label><input id="payoutAmount" type="number" min="1" step="0.01"></div>
+    <div class="field"><label>Mobile Money or bank payout details</label><textarea id="payoutDetails"></textarea></div>
+    <button class="btn" onclick="requestPayout()">Request Payout</button>
+
+    <h3>My Sales</h3>
+    <div id="sellerOrders"></div>
+  </div>
+
+  <div id="adminTools" class="hidden">
+    <h3>Administration</h3>
+    <div id="adminOverview"></div>
+    <h3>Orders</h3>
+    <div id="adminOrders"></div>
+    <h3>Payout Requests</h3>
+    <div id="adminPayouts"></div>
+  </div>
+  <button class="btn outline" onclick="logout()">Logout</button>
+</section>
+
+<section class="section" id="seller">
+  <h2>Start Selling on Global JobConnect</h2>
+  <p class="muted">Create your seller account, choose a package and start listing products.</p>
+  <button class="btn" onclick="showAuth('register','seller')">Create Seller Account</button>
+</section>
+
+<footer id="support">
+  <h2>GLOBAL JOBCONNECT</h2>
+  <p>Buy. Sell. Connect.</p>
+  <p>Global marketplace • Ghana Cedis (GH₵)</p>
+  <p>Customer support: Add your official support contact before launch.</p>
+  <small>© <span id="year"></span> Global JobConnect. All rights reserved.</small>
+</footer>
+
+<script>
+const API = "";
+let token = localStorage.getItem("gjc_token") || "";
+let currentUser = null;
+let products = [];
+let cart = JSON.parse(localStorage.getItem("gjc_cart") || "[]");
+let selectedCategory = "";
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+async function api(url, options={}) {
+  const headers = {
+    "Content-Type":"application/json",
+    ...(token ? {"Authorization":"Bearer "+token} : {}),
+    ...(options.headers || {})
+  };
+
+  const response = await fetch(API + url, {...options, headers});
+  const data = await response.json().catch(()=>({}));
+
+  if (!response.ok) throw new Error(data.error || "Something went wrong.");
+  return data;
+}
+
+function message(id, text, good=false) {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.className = good ? "notice success" : "notice danger";
+}
+
+function hidePanels() {
+  ["authPanel","cartPanel","accountPanel"].forEach(id=>{
+    document.getElementById(id).classList.add("hidden");
+  });
+}
+
+function showAuth(mode, role="buyer") {
+  hidePanels();
+  const register = mode === "register";
+  document.getElementById("authPanel").classList.remove("hidden");
+  document.getElementById("authTitle").textContent = register ? "Create Your Account" : "Welcome Back";
+  document.getElementById("authSubmit").textContent = register ? "Create Account" : "Login";
+  document.getElementById("nameField").classList.toggle("hidden",!register);
+  document.getElementById("phoneField").classList.toggle("hidden",!register);
+  document.getElementById("roleField").classList.toggle("hidden",!register);
+  document.getElementById("authRole").value = role;
+  document.getElementById("authSwitch").textContent = register
+    ? "Already registered? Click Login at the top."
+    : "New here? Click Sign Up at the top.";
+  document.getElementById("authMessage").textContent = "";
+  document.getElementById("authPanel").scrollIntoView({behavior:"smooth"});
+}
+
+async function submitAuth(event) {
+  event.preventDefault();
+  const register = !document.getElementById("nameField").classList.contains("hidden");
+
+  const body = {
+    email:document.getElementById("authEmail").value,
+    password:document.getElementById("authPassword").value
+  };
+
+  if (register) {
+    body.name = document.getElementById("authName").value;
+    body.phone = document.getElementById("authPhone").value;
+    body.role = document.getElementById("authRole").value;
+  }
+
+  try {
+    const data = await api(register ? "/api/register" : "/api/login",{
+      method:"POST",
+      body:JSON.stringify(body)
+    });
+    token = data.token;
+    currentUser = data.user;
+    localStorage.setItem("gjc_token",token);
+    await loadAccount();
+    hidePanels();
+    alert("Welcome to Global JobConnect!");
+  } catch(error) {
+    document.getElementById("authMessage").textContent = error.message;
+  }
+}
+
+async function loadAccount() {
+  if (!token) return;
+  try {
+    const data = await api("/api/me");
+    currentUser = data.user;
+    document.getElementById("accountInfo").innerHTML =
+      `<p><b>${escapeHTML(currentUser.name)}</b></p>
+       <p>${escapeHTML(currentUser.email)}</p>
+       <p>Account: ${escapeHTML(currentUser.role)}</p>
+       <p>Package: ${escapeHTML(currentUser.plan)}</p>`;
+
+    if (currentUser.role === "seller") {
+      document.getElementById("sellerTools").classList.remove("hidden");
+      await loadSellerDashboard();
+    }
+
+    if (currentUser.role === "admin") {
+      document.getElementById("adminTools").classList.remove("hidden");
+      await loadAdminDashboard();
+    }
+  } catch {
+    logout(false);
+  }
+}
+
+function logout(showMessage=true) {
+  token = "";
+  currentUser = null;
+  localStorage.removeItem("gjc_token");
+  hidePanels();
+  if (showMessage) alert("You have logged out.");
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+async function loadProducts() {
+  try {
+    const data = await api("/api/products");
+    products = data.products || [];
+    renderProducts();
+  } catch(error) {
+    document.getElementById("productMessage").textContent =
+      "Products could not be loaded. Please try again.";
+  }
+}
+
+function chooseCategory(category) {
+  selectedCategory = category;
+  renderProducts();
+  document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+
+function renderProducts() {
+  const query = (document.getElementById("searchInput").value || "").toLowerCase();
+  const filtered = products.filter(p=>{
+    const matchesText = `${p.name} ${p.description} ${p.category}`.toLowerCase().includes(query);
+    const matchesCategory = !selectedCategory || (p.category || "").toLowerCase().includes(selectedCategory.toLowerCase());
+    return matchesText && matchesCategory;
+  });
+
+  document.getElementById("productMessage").textContent =
+    filtered.length ? `${filtered.length} product(s) available` : "No products found yet. Check back soon.";
+
+  document.getElementById("productGrid").innerHTML = filtered.map(p=>`
+    <article class="product">
+      <img src="${safeImage(p.image_url)}" alt="${escapeHTML(p.name)}" onerror="this.src='https://placehold.co/500x350/EEF4FF/075BFF?text=Global+JobConnect'">
+      <div class="product-info">
+        <h3>${escapeHTML(p.name)}</h3>
+        <p class="muted">${escapeHTML(p.category || "Other")}</p>
+        <div class="price">GH₵ ${Number(p.price).toFixed(2)}</div>
+        <p class="muted">${escapeHTML(p.seller_name || "Marketplace seller")}</p>
+        <button class="btn" onclick="addToCart(${Number(p.id)})">🛒 Add to Cart</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function safeImage(url) {
+  try {
+    const parsed = new URL(url);
+    return ["http:","https:"].includes(parsed.protocol) ? parsed.href : "";
+  } catch { return "https://placehold.co/500x350/EEF4FF/075BFF?text=Product"; }
+}
+
+function addToCart(id) {
+  const item = cart.find(x=>x.product_id===id);
+  if (item) item.quantity++;
+  else cart.push({product_id:id,quantity:1});
+  saveCart();
+  alert("Added to cart.");
+}
+
+function saveCart() {
+  localStorage.setItem("gjc_cart",JSON.stringify(cart));
+  document.getElementById("cartCount").textContent =
+    cart.reduce((sum,item)=>sum+item.quantity,0);
+}
+
+function showCart() {
+  hidePanels();
+  document.getElementById("cartPanel").classList.remove("hidden");
+  const rows = cart.map(item=>{
+    const p = products.find(x=>Number(x.id)===item.product_id);
+    if (!p) return "";
+    return `<p>${escapeHTML(p.name)} × ${item.quantity}
+      — GH₵ ${(Number(p.price)*item.quantity).toFixed(2)}
+      <button class="btn outline small" onclick="removeCart(${item.product_id})">Remove</button></p>`;
+  }).join("");
+
+  const total = cart.reduce((sum,item)=>{
+    const p=products.find(x=>Number(x.id)===item.product_id);
+    return sum+(p?Number(p.price)*item.quantity:0);
+  },0);
+
+  document.getElementById("cartItems").innerHTML = rows || "Your cart is empty.";
+  document.getElementById("cartTotal").textContent = "Total: GH₵ "+total.toFixed(2);
+}
+
+function removeCart(id) {
+  cart=cart.filter(x=>x.product_id!==id);
+  saveCart();
+  showCart();
+}
+
+async function checkout() {
+  if (!token) {
+    hidePanels();
+    showAuth("login");
+    alert("Please log in before checkout.");
+    return;
+  }
+  if (!cart.length) return alert("Your cart is empty.");
+
+  try {
+    const data = await api("/api/checkout",{
+      method:"POST",
+      body:JSON.stringify({items:cart})
+    });
+    window.location.href=data.authorization_url;
+  } catch(error) {
+    alert(error.message);
+  }
+}
+
+async function addProduct(event) {
+  event.preventDefault();
+  try {
+    await api("/api/products",{
+      method:"POST",
+      body:JSON.stringify({
+        name:document.getElementById("newName").value,
+        description:document.getElementById("newDescription").value,
+        category:document.getElementById("newCategory").value,
+        price:Number(document.getElementById("newPrice").value),
+        image_url:document.getElementById("newImage").value,
+        stock:Number(document.getElementById("newStock").value)
+      })
+    });
+    alert("Product published successfully.");
+    event.target.reset();
+    await loadSellerDashboard();
+    await loadProducts();
+  } catch(error) {
+    alert(error.message);
+  }
+}
+
+async function loadSellerDashboard() {
+  try {
+    const [balance,items,orders] = await Promise.all([
+      api("/api/seller/balance"),
+      api("/api/seller/products"),
+      api("/api/seller/orders")
+    ]);
+
+    const b=balance.balance;
+    document.getElementById("sellerBalance").innerHTML =
+      `Available: GH₵ ${Number(b.available).toFixed(2)}<br>
+       Pending: GH₵ ${Number(b.pending).toFixed(2)}<br>
+       Total earned: GH₵ ${Number(b.total_earned).toFixed(2)}`;
+
+    document.getElementById("myProducts").innerHTML =
+      items.products.map(p=>`<p>${escapeHTML(p.name)} — GH₵ ${Number(p.price).toFixed(2)} — ${p.active?"Active":"Inactive"}</p>`).join("") || "No products listed yet.";
+
+    document.getElementById("sellerOrders").innerHTML =
+      orders.orders.map(o=>`<p>${escapeHTML(o.product_name)} × ${o.quantity} — ${escapeHTML(o.status)} — GH₵ ${Number(o.seller_amount).toFixed(2)}</p>`).join("") || "No sales yet.";
+  } catch(error) {
+    document.getElementById("sellerBalance").textContent=error.message;
+  }
+}
+
+async function subscribePlan() {
+  try {
+    const plan=document.getElementById("newPlan").value;
+    const data=await api("/api/subscriptions/checkout",{
+      method:"POST",
+      body:JSON.stringify({plan})
+    });
+    window.location.href=data.authorization_url;
+  } catch(error) {
+    alert(error.message);
+  }
+}
+
+async function requestPayout() {
+  try {
+    const data=await api("/api/seller/payouts",{
+      method:"POST",
+      body:JSON.stringify({
+        amount:Number(document.getElementById("payoutAmount").value),
+        account_details:document.getElementById("payoutDetails").value
+      })
+    });
+    alert("Payout request submitted.");
+    await loadSellerDashboard();
+  } catch(error) {
+    alert(error.message);
+  }
+}
+
+async function loadAdminDashboard() {
+  try {
+    const data=await api("/api/admin/overview");
+    document.getElementById("adminOverview").innerHTML =
+      `<p>Users: ${data.users}</p><p>Products: ${data.products}</p>
+       <p>Orders: ${data.orders}</p><p>Paid sales: GH₵ ${Number(data.paid_sales).toFixed(2)}</p>`;
+
+    const orders=await api("/api/admin/orders");
+    document.getElementById("adminOrders").innerHTML =
+      orders.orders.map(o=>`
+        <div class="notice">
+          ${escapeHTML(o.reference)} — GH₵ ${Number(o.total).toFixed(2)}
+          — ${escapeHTML(o.status)}
+          <select id="status-${o.id}">
+            <option value="processing">Processing</option>
+            <option value="shipped">Shipped</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+          <button class="btn small" onclick="updateOrder(${o.id})">Update</button>
+        </div>`).join("");
+
+    const payouts=await api("/api/admin/payouts");
+    document.getElementById("adminPayouts").innerHTML =
+      payouts.payouts.map(p=>`
+        <div class="notice">
+          Seller: ${escapeHTML(p.seller_name)}
+          — GH₵ ${Number(p.amount).toFixed(2)}
+          — ${escapeHTML(p.status)}
+          <button class="btn small" onclick="updatePayout(${p.id},'paid')">Mark Paid</button>
+          <button class="btn outline small" onclick="updatePayout(${p.id},'rejected')">Reject</button>
+        </div>`).join("");
+  } catch(error) {
+    document.getElementById("adminOverview").textContent=error.message;
+  }
+}
+
+async function updateOrder(id) {
+  try {
+    const status=document.getElementById("status-"+id).value;
+    await api("/api/admin/orders/"+id,{
+      method:"PATCH",body:JSON.stringify({status})
+    });
+    await loadAdminDashboard();
+  } catch(error) { alert(error.message); }
+}
+
+async function updatePayout(id,status) {
+  try {
+    await api("/api/admin/payouts/"+id,{
+      method:"PATCH",body:JSON.stringify({status})
+    });
+    await loadAdminDashboard();
+  } catch(error) { alert(error.message); }
+}
+
+async function start() {
+  saveCart();
+  await loadProducts();
+  if (token) await loadAccount();
+}
+
+start();
+</script>
+</body>
+</html>
